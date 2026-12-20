@@ -22,8 +22,21 @@ function init() {
   const downloadLabel = document.getElementById('download-label');
   const toggleCardsBtn = document.getElementById('btn-toggle-cards');
   const infoCards = document.getElementById('info-cards');
+  const statusToast = document.getElementById('status-toast');
 
   let viewer = null;
+  let toastTimer = 0;
+
+  function showToast(message, { isError = false, duration = 4200 } = {}) {
+    if (!statusToast) return;
+    clearTimeout(toastTimer);
+    statusToast.textContent = message;
+    statusToast.classList.toggle('is-error', Boolean(isError));
+    statusToast.hidden = false;
+    toastTimer = window.setTimeout(() => {
+      statusToast.hidden = true;
+    }, duration);
+  }
 
   function syncUI(state) {
     if (!state) return;
@@ -111,9 +124,12 @@ function init() {
       downloadBtn.disabled = true;
       if (downloadLabel) downloadLabel.textContent = 'Exporting…';
       try {
-        await viewer.exportGLB('royal-investiture-scene.glb');
+        const result = await viewer.exportGLB('royal-investiture-scene.glb');
+        const kb = result && result.sizeBytes ? Math.round(result.sizeBytes / 1024) : 0;
+        showToast(kb ? `Exported royal-investiture-scene.glb (${kb.toLocaleString()} KB)` : 'Exported royal-investiture-scene.glb');
       } catch (err) {
         console.error('GLB export failed:', err);
+        showToast('GLB export failed. Please try again.', { isError: true, duration: 5500 });
       } finally {
         downloadBtn.disabled = false;
         if (downloadLabel) downloadLabel.textContent = 'Download .GLB';
@@ -125,6 +141,38 @@ function init() {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     const tag = event.target && event.target.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+    const ORBIT_STEP = 0.085;
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      viewer.orbitBy(ORBIT_STEP, 0);
+      return;
+    }
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      viewer.orbitBy(-ORBIT_STEP, 0);
+      return;
+    }
+    if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      viewer.orbitBy(0, -ORBIT_STEP);
+      return;
+    }
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      viewer.orbitBy(0, ORBIT_STEP);
+      return;
+    }
+    if (event.key === '+' || event.key === '=') {
+      event.preventDefault();
+      viewer.zoomBy(0.9);
+      return;
+    }
+    if (event.key === '-' || event.key === '_') {
+      event.preventDefault();
+      viewer.zoomBy(1.11);
+      return;
+    }
 
     const key = event.key.toLowerCase();
     if (key >= '1' && key <= '6') {

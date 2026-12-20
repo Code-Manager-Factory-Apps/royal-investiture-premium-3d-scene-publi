@@ -12,9 +12,9 @@
   },
   "hero": {
     "headline": "Royal Investiture",
-    "subheadline": "Palace Interior · Interactive 3D Diorama",
-    "cta_label": "Download GLB",
-    "cta_href": "#download-glb",
+    "subheadline": "Palace Interior & Ceremonial Pinning",
+    "cta_label": "Download .GLB",
+    "cta_href": "#btn-download",
     "image": "assets/reference.jpg"
   },
   "sections": [

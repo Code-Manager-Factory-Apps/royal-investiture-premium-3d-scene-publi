@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Royal Investiture — Interactive 3D Diorama</title>
   <meta name="description" content="An interactive 3D palace investiture diorama featuring full-length figures, ceremonial naval uniform, tailored three-piece suit, and architectural interior." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c10'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d4af63' stroke-width='3'/%3E%3Cpath d='M20 38l4-14 8 7 8-7 4 14z' fill='%23d4af63'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./style.css" />
   <script type="importmap">
   {
@@ -24,13 +22,15 @@
 <body>
   <div id="app-shell">
     <main id="viewport-stage" aria-label="Interactive 3D Investiture Diorama">
-      <canvas id="viewport-canvas"></canvas>
+      <canvas id="viewport-canvas" tabindex="0" role="application" aria-label="Interactive 3D Royal Investiture diorama — drag or use Arrow keys to orbit, scroll or press plus and minus to zoom"></canvas>
 
       <div id="loading-overlay" role="status" aria-live="polite">
         <div class="loader-ring" aria-hidden="true"></div>
         <p id="loading-message">Preparing palace scene…</p>
       </div>
     </main>
+
+    <div id="status-toast" class="status-toast" role="status" aria-live="polite" hidden></div>
 
     <!-- Top Gallery Header -->
     <header class="hud-top">
@@ -74,11 +74,37 @@
         </div>
       </section>
 
+      <section class="info-card moment-card" aria-labelledby="moment-heading">
+        <div class="moment-art" aria-hidden="true">
+          <svg viewBox="0 0 320 180" role="img" focusable="false">
+            <defs>
+              <linearGradient id="hall" x2="0" y2="1"><stop stop-color="#343044"/><stop offset="1" stop-color="#15151d"/></linearGradient>
+              <linearGradient id="robe" x2="1"><stop stop-color="#17253d"/><stop offset="1" stop-color="#263b5c"/></linearGradient>
+            </defs>
+            <rect width="320" height="180" fill="url(#hall)"/>
+            <path d="M18 180V36h28v144M274 180V36h28v144M10 38h300v8H10z" fill="#8b7044"/>
+            <path d="M67 180V52h186v128" fill="#191922" stroke="#c5a45d" stroke-width="3"/>
+            <path d="M82 180V67h156v113" fill="none" stroke="#7c643e" stroke-width="2"/>
+            <path d="M140 180l20-105 20 105" fill="#7d2731" opacity=".8"/>
+            <circle cx="150" cy="61" r="10" fill="#d5a77e"/><path d="M137 74h27l12 64h-52z" fill="#1c3150" stroke="#d2ad63" stroke-width="2"/>
+            <circle cx="190" cy="72" r="9" fill="#d5a77e"/><path d="M177 84h25l12 57h-47z" fill="url(#robe)" stroke="#d2ad63" stroke-width="2"/>
+            <path d="M145 91l34 20m0 0 13-9" fill="none" stroke="#d5a77e" stroke-width="5" stroke-linecap="round"/>
+            <path d="M181 106l6 5-6 5-6-5z" fill="#e6c46f" stroke="#fff0bf"/>
+            <path d="M88 180h144" stroke="#e1bd6e" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h2 id="moment-heading">The Investiture</h2>
+          <p>A quiet exchange of service and recognition: the naval officer fixes the honour to the guest’s lapel as the palace hall frames the ceremony.</p>
+          <p class="detail-line"><strong>Look for</strong> gilt braid, the enamel insignia, and the parquet floor beneath the crimson runner.</p>
+        </div>
+      </section>
+
       <section id="card-controls" class="info-card controls-card">
         <h2>Controls</h2>
         <ul class="hint-list">
-          <li><strong>Orbit</strong> <span>Drag or 1-finger</span></li>
-          <li><strong>Zoom</strong> <span>Scroll or pinch</span></li>
+          <li><strong>Orbit</strong> <span>Drag, 1-finger, or Arrows</span></li>
+          <li><strong>Zoom</strong> <span>Scroll, pinch, or + / −</span></li>
           <li><strong>Pan</strong> <span>Right-drag or 2-finger</span></li>
           <li><strong>Keys</strong> <span>1–6 Views · C/L/W · R · 0</span></li>
         </ul>

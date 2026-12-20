@@ -8,8 +8,8 @@
   --text-secondary: #a8a39a;
   --accent-gold: #d4af63;
   --accent-gold-soft: rgba(212, 175, 99, 0.16);
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-ui: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif;
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --radius-pill: 999px;
   --radius-card: 14px;
   --shadow-soft: 0 18px 48px rgba(0, 0, 0, 0.45);
@@ -58,6 +58,35 @@ body {
 
 #viewport-canvas:active {
   cursor: grabbing;
+}
+
+#viewport-canvas:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent-gold);
+}
+
+/* Status Toast */
+.status-toast {
+  position: absolute;
+  top: max(76px, calc(env(safe-area-inset-top) + 58px));
+  right: max(22px, env(safe-area-inset-right));
+  z-index: 25;
+  max-width: 320px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-active);
+  background: var(--surface-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-soft);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.status-toast.is-error {
+  border-color: rgba(235, 110, 102, 0.72);
+  background: rgba(44, 16, 18, 0.92);
+  color: #ffdcd8;
 }
 
 /* Loading Overlay */
@@ -120,33 +149,40 @@ body {
 
 .gallery-title {
   pointer-events: auto;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+  padding: 10px 16px 11px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+  background: rgba(12, 13, 19, 0.74);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-soft);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
 }
 
 .gallery-title .eyebrow {
   display: block;
-  font-size: 0.68rem;
-  font-weight: 500;
+  font-size: 0.66rem;
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent-gold);
+  color: #e4c173;
   margin-bottom: 2px;
 }
 
 .gallery-title h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.55rem, 2.5vw, 2.25rem);
+  font-size: clamp(1.45rem, 2.3vw, 2.05rem);
   font-weight: 600;
   letter-spacing: 0.02em;
-  line-height: 1.05;
-  color: var(--text-primary);
+  line-height: 1.08;
+  color: #f9f5ec;
 }
 
 .gallery-title .subtitle {
-  margin: 4px 0 0;
-  font-size: 0.8rem;
-  color: var(--text-secondary);
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: #d0c9bd;
   letter-spacing: 0.02em;
 }
 
@@ -208,14 +244,14 @@ body {
 }
 
 .pill-btn.primary-btn {
-  border-color: rgba(212, 175, 99, 0.45);
-  background: linear-gradient(135deg, rgba(212, 175, 99, 0.24), rgba(160, 124, 58, 0.16));
-  color: #faecc8;
+  border-color: rgba(212, 175, 99, 0.65);
+  background: linear-gradient(135deg, rgba(42, 33, 18, 0.88), rgba(22, 19, 14, 0.90));
+  color: #fceec7;
 }
 
 .pill-btn.primary-btn:hover {
   border-color: var(--accent-gold);
-  background: linear-gradient(135deg, rgba(212, 175, 99, 0.34), rgba(160, 124, 58, 0.26));
+  background: linear-gradient(135deg, rgba(64, 49, 24, 0.92), rgba(34, 28, 18, 0.94));
 }
 
 .pill-btn:disabled {
@@ -257,6 +293,37 @@ body {
   align-items: center;
   gap: 12px;
   max-width: 340px;
+}
+
+.moment-card {
+  width: min(390px, 30vw);
+  padding: 0;
+  overflow: hidden;
+}
+
+.moment-art {
+  height: 118px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: #171721;
+}
+
+.moment-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.moment-card .card-body {
+  padding: 10px 12px 12px;
+}
+
+.moment-card .detail-line {
+  margin-top: 6px;
+  color: #c5b99e;
+}
+
+.moment-card .detail-line strong {
+  color: #e4c173;
 }
 
 .ref-thumb-wrap {
@@ -393,25 +460,52 @@ button:focus-visible {
   .hud-top {
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
-    padding: max(12px, env(safe-area-inset-top)) 14px 0;
+    gap: 8px;
+    padding: max(10px, env(safe-area-inset-top)) 12px 0;
+  }
+
+  .gallery-title {
+    padding: 8px 12px;
+  }
+
+  .gallery-title h1 {
+    font-size: 1.32rem;
+  }
+
+  .gallery-title .subtitle {
+    font-size: 0.72rem;
   }
 
   .top-actions {
     justify-content: flex-start;
+    gap: 6px;
+  }
+
+  .pill-btn {
+    height: 32px;
+    padding: 0 11px;
+    font-size: 0.73rem;
   }
 
   .mobile-only {
     display: inline-flex;
   }
 
+  .status-toast {
+    top: auto;
+    bottom: 122px;
+    left: 12px;
+    right: 12px;
+    max-width: none;
+  }
+
   .info-cards {
     display: none;
     flex-direction: column;
     align-items: flex-start;
-    left: 14px;
-    right: 14px;
-    bottom: 76px;
+    left: 12px;
+    right: 12px;
+    bottom: 124px;
   }
 
   .info-cards.is-open {
@@ -419,13 +513,54 @@ button:focus-visible {
   }
 
   .ref-card,
+  .moment-card,
   .controls-card {
     max-width: 100%;
     width: 100%;
   }
 
+  .moment-art {
+    height: 92px;
+  }
+
+  /* Two-tier compact dock on mobile so all 6 views and all 3 shading modes stay visible */
   .hud-bottom {
+    left: 12px;
+    right: 12px;
+    transform: none;
+    max-width: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
     border-radius: 16px;
     padding: 6px;
+    overflow: visible;
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  #preset-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  #shading-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .dock-divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .dock-btn {
+    height: 28px;
+    padding: 0 6px;
+    font-size: 0.70rem;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
