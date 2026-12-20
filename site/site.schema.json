@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "theme": {
+    "primary": "#0b0c10",
+    "accent": "#d4af63",
+    "surface": "#14161d",
+    "text": "#f3efe6"
+  },
+  "meta": {
+    "title": "Royal Investiture — Interactive 3D Diorama",
+    "description": "An interactive 3D palace investiture diorama featuring full-length figures, ceremonial naval uniform, tailored three-piece suit, and architectural interior."
+  },
+  "hero": {
+    "headline": "Royal Investiture",
+    "subheadline": "Palace Interior · Interactive 3D Diorama",
+    "cta_label": "Download GLB",
+    "cta_href": "#download-glb",
+    "image": "assets/reference.jpg"
+  },
+  "sections": [
+    {
+      "id": "camera-presets",
+      "type": "controls",
+      "heading": "Camera Angles",
+      "items": [
+        {
+          "id": "photo",
+          "name": "Photo Angle",
+          "price": "1",
+          "description": "Matches the composition of the reference photograph.",
+          "image": "assets/reference.jpg"
+        },
+        {
+          "id": "threeQuarter",
+          "name": "3/4 View",
+          "price": "2",
+          "description": "Elevated three-quarter perspective across both figures.",
+          "image": "assets/reference.jpg"
+        },
+        {
+          "id": "side",
+          "name": "Side View",
+          "price": "3",
+          "description": "Profile view from the left side of the palace hall.",
+          "image": "assets/reference.jpg"
+        },
+        {
+          "id": "rear",
+          "name": "Rear View",
+          "price": "4",
+          "description": "Reverse angle showing the backs of both figures and the room.",
+          "image": "assets/reference.jpg"
+        },
+        {
+          "id": "closeup",
+          "name": "Close-Up",
+          "price": "5",
+          "description": "Detail framing of the pinning hand, insignia, and both portraits.",
+          "image": "assets/reference.jpg"
+        },
+        {
+          "id": "topDown",
+          "name": "Top-Down",
+          "price": "6",
+          "description": "Overhead view of the palace room layout and figures.",
+          "image": "assets/reference.jpg"
+        }
+      ]
+    },
+    {
+      "id": "shading-modes",
+      "type": "controls",
+      "heading": "Shading Modes",
+      "items": [
+        {
+          "id": "colour",
+          "name": "Colour",
+          "price": "C",
+          "description": "Full physically based materials and palace lighting.",
+          "image": "assets/reference.jpg"
+        },
+        {
+          "id": "clay",
+          "name": "Clay",
+          "price": "L",
+          "description": "Neutral matte clay study highlighting sculpted form.",
+          "image": "assets/reference.jpg"
+        },
+        {
+          "id": "wireframe",
+          "name": "Wireframe",
+          "price": "W",
+          "description": "Mesh topology inspection across figures and architecture.",
+          "image": "assets/reference.jpg"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "note": "Personal 3D showcase for Ahmed · Exportable as a self-contained GLB model."
+  }
+}

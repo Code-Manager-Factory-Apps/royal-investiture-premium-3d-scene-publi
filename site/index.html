@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Royal Investiture — Interactive 3D Diorama</title>
+  <meta name="description" content="An interactive 3D palace investiture diorama featuring full-length figures, ceremonial naval uniform, tailored three-piece suit, and architectural interior." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/controls/OrbitControls.js": "./vendor/three/OrbitControls.js",
+      "three/addons/exporters/GLTFExporter.js": "./vendor/three/GLTFExporter.js",
+      "three/addons/environments/RoomEnvironment.js": "./vendor/three/RoomEnvironment.js",
+      "three/addons/utils/BufferGeometryUtils.js": "./vendor/three/BufferGeometryUtils.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app-shell">
+    <main id="viewport-stage" aria-label="Interactive 3D Investiture Diorama">
+      <canvas id="viewport-canvas"></canvas>
+
+      <div id="loading-overlay" role="status" aria-live="polite">
+        <div class="loader-ring" aria-hidden="true"></div>
+        <p id="loading-message">Preparing palace scene…</p>
+      </div>
+    </main>
+
+    <!-- Top Gallery Header -->
+    <header class="hud-top">
+      <div class="gallery-title">
+        <span class="eyebrow">Personal Showcase · 3D Diorama</span>
+        <h1>Royal Investiture</h1>
+        <p class="subtitle">Palace Interior &amp; Ceremonial Pinning</p>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-autorotate" class="pill-btn" type="button" aria-pressed="false" title="Toggle gentle auto-rotate (R)">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Auto-Rotate</span>
+        </button>
+        <button id="btn-reset" class="pill-btn" type="button" title="Reset camera to Photo Angle (0)">
+          <span>Reset</span>
+        </button>
+        <button id="btn-toggle-cards" class="pill-btn mobile-only" type="button" aria-expanded="false" aria-controls="info-cards">
+          <span>Info</span>
+        </button>
+        <button id="btn-download" class="pill-btn primary-btn" type="button" title="Export full 3D scene as .glb">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span id="download-label">Download .GLB</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Quiet Info Cards -->
+    <aside id="info-cards" class="info-cards" aria-label="Scene context and controls">
+      <section id="card-reference" class="info-card ref-card">
+        <div class="ref-thumb-wrap">
+          <img src="./assets/reference.jpg" alt="Reference photograph of the royal investiture ceremony" loading="eager" />
+        </div>
+        <div class="card-body">
+          <h2>Reference &amp; Moment</h2>
+          <p>Ceremonial naval uniform with gold aiguillette and belt, pinning an insignia onto a tailored blue three-piece suit inside a gilded palace hall.</p>
+        </div>
+      </section>
+
+      <section id="card-controls" class="info-card controls-card">
+        <h2>Controls</h2>
+        <ul class="hint-list">
+          <li><strong>Orbit</strong> <span>Drag or 1-finger</span></li>
+          <li><strong>Zoom</strong> <span>Scroll or pinch</span></li>
+          <li><strong>Pan</strong> <span>Right-drag or 2-finger</span></li>
+          <li><strong>Keys</strong> <span>1–6 Views · C/L/W · R · 0</span></li>
+        </ul>
+      </section>
+    </aside>
+
+    <!-- Bottom Floating Dock: Camera Presets & Shading -->
+    <nav class="hud-bottom" aria-label="Camera presets and shading modes">
+      <div id="preset-bar" class="dock-group" role="group" aria-label="Camera presets">
+        <button class="dock-btn is-active" type="button" data-preset="photo" title="Photo Angle (1)">Photo Angle</button>
+        <button class="dock-btn" type="button" data-preset="threeQuarter" title="3/4 View (2)">3/4 View</button>
+        <button class="dock-btn" type="button" data-preset="side" title="Side View (3)">Side View</button>
+        <button class="dock-btn" type="button" data-preset="rear" title="Rear View (4)">Rear View</button>
+        <button class="dock-btn" type="button" data-preset="closeup" title="Close-Up (5)">Close-Up</button>
+        <button class="dock-btn" type="button" data-preset="topDown" title="Top-Down (6)">Top-Down</button>
+      </div>
+
+      <div class="dock-divider" aria-hidden="true"></div>
+
+      <div id="shading-bar" class="dock-group" role="group" aria-label="Shading modes">
+        <button class="dock-btn is-active" type="button" data-shading="colour" title="Full colour PBR (C)">Colour</button>
+        <button class="dock-btn" type="button" data-shading="clay" title="Clay study (L)">Clay</button>
+        <button class="dock-btn" type="button" data-shading="wireframe" title="Wireframe mesh (W)">Wireframe</button>
+      </div>
+    </nav>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
